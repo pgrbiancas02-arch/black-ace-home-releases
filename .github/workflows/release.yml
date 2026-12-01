@@ -1,0 +1,33 @@
+name: Publish APK
+
+# A new APK pushed into apk/ becomes a GitHub release that the app's Update button finds.
+on:
+  push:
+    branches: [main]
+    paths: ["apk/*.apk"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the newest APK
+        id: apk
+        run: |
+          f=$(ls apk/KivotosHome-*.apk | sort -V | tail -1)
+          v=$(basename "$f" .apk | sed 's/KivotosHome-//')
+          echo "file=$f" >> "$GITHUB_OUTPUT"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "build=${v##*.}" >> "$GITHUB_OUTPUT"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ steps.apk.outputs.build }}
+          name: Kivotos Home ${{ steps.apk.outputs.version }}
+          files: ${{ steps.apk.outputs.file }}
+          make_latest: "true"
+          body: |
+            Install from Kivotos Home settings → Updates, or download the APK below.

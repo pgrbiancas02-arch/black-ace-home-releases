@@ -26,8 +26,8 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ steps.apk.outputs.build }}
-          name: Kivotos Home ${{ steps.apk.outputs.version }}
+          name: Black Ace Home ${{ steps.apk.outputs.version }}
           files: ${{ steps.apk.outputs.file }}
           make_latest: "true"
           body: |
-            Install from Kivotos Home settings → Updates, or download the APK below.
+            Install from Black Ace Home settings → Updates, or download the APK below.
